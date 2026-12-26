@@ -1,0 +1,65 @@
+{
+  "id": "PC-000204",
+  "no": 204,
+  "title": "Constraining the two- and three-nucleon interaction from QCD",
+  "summary": "Can numerical quantum chromodynamics calculations predict two-nucleon and three-nucleon behavior accurately enough to fix nuclear forces with controlled uncertainties?",
+  "statement": "At energies where nuclei can be described in terms of protons and neutrons, an effective nuclear Hamiltonian includes both pair interactions and interactions involving three nucleons at once. Can quantum chromodynamics (QCD) predict two-nucleon scattering and observables of three-nucleon systems accurately enough to fix the parameters of those interactions? The target is to match numerical QCD calculations on a spacetime lattice to a low-energy effective theory and control the uncertainties as the interactions are used in calculations of nuclear structure and reactions.",
+  "field": "nuclear",
+  "sub": "nuclear-structure-and-exotic-nuclei",
+  "also": [
+    "high_energy",
+    "mathematical_physics"
+  ],
+  "tags": [
+    "lattice QCD",
+    "effective field theory",
+    "few-body scattering",
+    "uncertainty quantification"
+  ],
+  "type": "computational_prediction",
+  "status": "partially_resolved",
+  "recently_solved": false,
+  "year": 2019,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-11-29",
+  "sources": [
+    {
+      "venue": "Progress in Particle and Nuclear Physics",
+      "year": 2021,
+      "url": "https://arxiv.org:443/pdf/1910.07961",
+      "role": "posed"
+    },
+    {
+      "title": "DOE/NSF Nuclear Science Advisory Committee, \"A New Era of Discovery: The 2023 Long Range Plan for Nuclear Science\" (2023)",
+      "venue": "NSAC 2023 Long Range Plan",
+      "year": 2023,
+      "url": "https://nuclearsciencefuture.org/wp-content/uploads/2024/03/23-G06476-2024-LRP-8.5x11-pcg-v1.5-3.14.24.pdf",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert",
+  "settled": [
+    {
+      "text": "The HAL QCD review summarized lattice results in two-baryon channels together with exploratory three-body nuclear potentials obtained at heavier-than-physical pion masses.",
+      "url": "https://arxiv.org/abs/2402.11759",
+      "locator": ""
+    },
+    {
+      "text": "A lattice QCD calculation determined two S-wave two-nucleon channels near a pion mass of 292 MeV at a single fixed lattice spacing.",
+      "url": "https://arxiv.org/abs/2605.16977",
+      "locator": ""
+    },
+    {
+      "text": "The BaSc collaboration extracted two-nucleon scattering amplitudes from lattice QCD at pion masses near 200 and 280 MeV at one lattice spacing.",
+      "url": "https://arxiv.org/abs/2610.23332",
+      "locator": ""
+    },
+    {
+      "text": "A chiral effective field theory analysis fit the quark-mass dependence of deuteron and dineutron scattering and examined the extrapolation toward physical quark masses.",
+      "url": "https://arxiv.org/abs/2611.07864",
+      "locator": ""
+    }
+  ],
+  "still_open": "Compute two-nucleon scattering and three-nucleon observables from lattice QCD accurately enough to match a low-energy effective nuclear Hamiltonian at physical quark masses, with controlled uncertainties propagated into nuclear structure and reaction calculations."
+}

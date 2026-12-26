@@ -1,0 +1,208 @@
+{
+  "eft_obs_jacobian_checks": [
+    {
+      "J": 0.595044,
+      "case": "I=0_Weinberg",
+      "diff_from_dr_term": 0.0282,
+      "dk_from_da_only": -0.5882,
+      "dk_pub": -0.56
+    },
+    {
+      "J": 0.595044,
+      "case": "I=0_KSW",
+      "diff_from_dr_term": 0.0289,
+      "dk_from_da_only": -0.2689,
+      "dk_pub": -0.24
+    },
+    {
+      "J": 1.114778,
+      "case": "I=1_Weinberg",
+      "diff_from_dr_term": -0.0002,
+      "dk_from_da_only": -0.3498,
+      "dk_pub": -0.35
+    },
+    {
+      "J": 1.114778,
+      "case": "I=1_KSW",
+      "diff_from_dr_term": -0.0075,
+      "dk_from_da_only": -0.7625,
+      "dk_pub": -0.77
+    }
+  ],
+  "eft_obs_max_jac_resid": 0.0289,
+  "ere_max_kappa_gap_MeV": 2.18,
+  "ere_max_recip_dev": 0.17,
+  "ere_table2_rows": [
+    {
+      "a0_times_ainv": 1.0001,
+      "abs_gap_MeV": 0.06,
+      "ens": "C103",
+      "iso": 0,
+      "kappa_ere_MeV": -95.16,
+      "kappa_pub_MeV": -95.1
+    },
+    {
+      "a0_times_ainv": 1.0584,
+      "abs_gap_MeV": 0.56,
+      "ens": "D251",
+      "iso": 0,
+      "kappa_ere_MeV": -35.56,
+      "kappa_pub_MeV": -35.0
+    },
+    {
+      "a0_times_ainv": 1.17,
+      "abs_gap_MeV": 0.82,
+      "ens": "J250",
+      "iso": 0,
+      "kappa_ere_MeV": -22.82,
+      "kappa_pub_MeV": -22.0
+    },
+    {
+      "a0_times_ainv": 1.0027,
+      "abs_gap_MeV": 0.01,
+      "ens": "phys",
+      "iso": 0,
+      "kappa_ere_MeV": 45.81,
+      "kappa_pub_MeV": 45.8
+    },
+    {
+      "a0_times_ainv": 1.0074,
+      "abs_gap_MeV": 0.59,
+      "ens": "C103",
+      "iso": 1,
+      "kappa_ere_MeV": -150.59,
+      "kappa_pub_MeV": -150.0
+    },
+    {
+      "a0_times_ainv": 1.0191,
+      "abs_gap_MeV": 2.18,
+      "ens": "D251",
+      "iso": 1,
+      "kappa_ere_MeV": -105.18,
+      "kappa_pub_MeV": -103.0
+    },
+    {
+      "a0_times_ainv": 1.0065,
+      "abs_gap_MeV": 0.17,
+      "ens": "J250",
+      "iso": 1,
+      "kappa_ere_MeV": -69.83,
+      "kappa_pub_MeV": -70.0
+    },
+    {
+      "a0_times_ainv": 0.9989,
+      "abs_gap_MeV": 0.0,
+      "ens": "phys",
+      "iso": 1,
+      "kappa_ere_MeV": -8.44,
+      "kappa_pub_MeV": -8.44
+    }
+  ],
+  "ksw_2611_vs_9802075_symbolic": "exact_match",
+  "ksw_max_nlo_over_lo_I0": 2.3788,
+  "ksw_max_nlo_over_lo_I1": 7.3684,
+  "ksw_posterior_audit": [
+    {
+      "C0_fm2": 14.6,
+      "C2_fm4": 52.0,
+      "D2_fm4": 52.0,
+      "Mpi_star_calc_MeV": 229.93,
+      "Mpi_star_pub_MeV": 228.0,
+      "da_dMpi_calc": -0.1619,
+      "da_dMpi_pub": -0.16,
+      "dr0_dMpi_fm2": 0.4691,
+      "iso": 0,
+      "points": {
+        "138.1": {
+          "ainv_fm_inv": 0.1887,
+          "nlo_over_lo_bracket": 0.0433,
+          "r0_fm": 1.7545
+        },
+        "199.0": {
+          "ainv_fm_inv": 0.0906,
+          "nlo_over_lo_bracket": -0.4783,
+          "r0_fm": 1.8408
+        },
+        "283.0": {
+          "ainv_fm_inv": -0.2262,
+          "nlo_over_lo_bracket": -2.3788,
+          "r0_fm": 1.8549
+        }
+      }
+    },
+    {
+      "C0_fm2": 13.3,
+      "C2_fm4": 76.0,
+      "D2_fm4": 76.0,
+      "Mpi_star_calc_MeV": 126.35,
+      "Mpi_star_pub_MeV": 127.0,
+      "da_dMpi_calc": -0.8359,
+      "da_dMpi_pub": -0.85,
+      "dr0_dMpi_fm2": 0.3727,
+      "iso": 1,
+      "points": {
+        "138.1": {
+          "ainv_fm_inv": -0.0468,
+          "nlo_over_lo_bracket": -1.2356,
+          "r0_fm": 2.6934
+        },
+        "199.0": {
+          "ainv_fm_inv": -0.3884,
+          "nlo_over_lo_bracket": -3.0379,
+          "r0_fm": 2.7492
+        },
+        "283.0": {
+          "ainv_fm_inv": -1.1471,
+          "nlo_over_lo_bracket": -7.3684,
+          "r0_fm": 2.7213
+        }
+      }
+    }
+  ],
+  "ksw_r0_pds_rg_invariance": "exact_zero",
+  "upstream_typos": [
+    {
+      "arxiv": "2611.07864v2",
+      "location": "NNletter.tex:181",
+      "note": "Stray literal 'no ' before \\end{tikzpicture} inside abstract"
+    },
+    {
+      "arxiv": "2611.07864v2",
+      "location": "NNletter.tex:494 (Eq. B1)",
+      "note": "Uncancelled pi/pi^2 in -3*pi*g_piNN^2*M_pi^3/(32*pi^2*M_0^2)"
+    },
+    {
+      "arxiv": "2611.07864v2",
+      "location": "NNletter.tex:526 (table:KSWfits)",
+      "note": "Caption omits renormalization scale mu=300 MeV (stated in line 496)"
+    },
+    {
+      "arxiv": "2605.16977v2",
+      "location": "main_v4.tex:635",
+      "note": "Misspelling 'L\\\"ushcer' for 'L\\\"uscher'"
+    },
+    {
+      "arxiv": "2402.11759v1",
+      "location": "BB3.tex:592",
+      "note": "Typo 'liner setup' for 'linear setup'"
+    },
+    {
+      "arxiv": "nucl-th/9802075",
+      "location": "NNdraft_060398.tex:1180",
+      "note": "Duplicate superscript A_0^{(II)}+A_0^{(II)} instead of A_0^{(II)}+A_0^{(III)}"
+    }
+  ],
+  "upstream_typos_count": 6,
+  "zhang_vs_basc": {
+    "basc_D251_I0_B_rel_MeV": 1.179,
+    "basc_D251_I1_B_rel_MeV": 10.236,
+    "basc_J250_I0_B_rel_MeV": 0.5,
+    "basc_J250_I1_B_rel_MeV": 5.063,
+    "zhang_2605_1S0_2mN_minus_Epole_MeV": 10,
+    "zhang_2605_1S0_pub_binding_MeV": "11(+6,-5)",
+    "zhang_2605_3S1_2mN_minus_Epole_MeV": 6,
+    "zhang_2605_C24P29_mpiL": 3.7397,
+    "zhang_2605_C32P29_mpiL": 4.9863,
+    "zhang_2605_C48P29_mpiL": 7.4794
+  }
+}

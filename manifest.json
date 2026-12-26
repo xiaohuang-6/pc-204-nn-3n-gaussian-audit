@@ -1,0 +1,141 @@
+{
+  "author": "xiaohuang-6",
+  "claim": "partial result",
+  "files": {
+    "README.md": {
+      "bytes": 3654,
+      "sha256": "0842d885fa3d05c1355cc20f8c9d2ead778a95f9494fde14ee05a44bfa9c91ae"
+    },
+    "archive/README.md": {
+      "bytes": 768,
+      "sha256": "3c367696b5beee69e6e0f47911a6c4209a7bd3a310c51086d7da91b2e13900cb"
+    },
+    "archive/problem.json": {
+      "bytes": 3249,
+      "sha256": "53417cf93399fd9855bde9b11b5ab1ad348410443a58d4e0af6181e60b47d2dd"
+    },
+    "archive/results_0.json.gz": {
+      "bytes": 325438,
+      "sha256": "f6020a1ab414edd3449a52fec6498c66b61c6650e5f07bc9c506a1b9546c444f"
+    },
+    "archive/results_1.json.gz": {
+      "bytes": 326481,
+      "sha256": "f0addf06944185972b643c06ae2bb8dbb40e461b48e7c1c376ad85611b27055a"
+    },
+    "archive/results_2.json.gz": {
+      "bytes": 326711,
+      "sha256": "16c490547ad4f2a61b0d46cd6b803a1290c1408b868d330a2179b70b4b2acbb4"
+    },
+    "archive/results_3.json.gz": {
+      "bytes": 327038,
+      "sha256": "3d47bc6effe70dec17fa2caee97cdcfce1b0469c7f7c6e79d994317b7763eed9"
+    },
+    "archive/solve.cpp": {
+      "bytes": 1657,
+      "sha256": "b706a0f96d48ac2be9a90933a73ba9406a88872dbdc88806923b8edc8bf6db92"
+    },
+    "check_output.txt": {
+      "bytes": 1117,
+      "sha256": "a1012a9eae63a11bea321365f43e957291e535b009212af59255a158108ef423"
+    },
+    "data/archive_manifest.json": {
+      "bytes": 2058,
+      "sha256": "5b2660cf025ff6aae5c43746323fe9662ac762755d01c11ab332a4ca29eb2c61"
+    },
+    "data/audit_summary.json": {
+      "bytes": 2897,
+      "sha256": "f0c53591b262e12244c151531fee931eca32eca021b88331ca09a2cdad4c9e6b"
+    },
+    "data/convergence_checks.json": {
+      "bytes": 11512,
+      "sha256": "70f535e243e01a6e0e74a0d1585372b55a6c80c58892a4fce32cb67bd9951cf9"
+    },
+    "data/literature_audit.json": {
+      "bytes": 5106,
+      "sha256": "0a57d5cfa93d617d9f31ce169f618d29c50f58b852b2b5451564dadcedc60e26"
+    },
+    "data/theorems_exact.json": {
+      "bytes": 4856,
+      "sha256": "b7f1a0e3e74321f7552c2c90758befa665b1e8226c7f44e78861be7b337a3c75"
+    },
+    "log.md": {
+      "bytes": 3584,
+      "sha256": "0d79ba022154ae61c0789461ed3c6c5f1926b7e5352a9b7f071f52438e3eceb2"
+    },
+    "proof.md": {
+      "bytes": 23615,
+      "sha256": "06ec707d9e8e8f1d9d167407d4b42f8ebabf248c8081056bfb5c2257215685da"
+    },
+    "src/audit_and_certify.py": {
+      "bytes": 43833,
+      "sha256": "bddc3bfe01520fae49a338305b2326738002ebcd727d35f770affbff99493de5"
+    },
+    "src/solve_fixed.cpp": {
+      "bytes": 13151,
+      "sha256": "de82dace4eb49574e08aa199ce97be97f1810e2199b39d043e72255180647166"
+    },
+    "trace/events.jsonl": {
+      "bytes": 1775,
+      "sha256": "c65343f02e1b0e66ec74561b4a6f984984b0d67ed0ac4b749e3d69c39022d66c"
+    },
+    "verify.sh": {
+      "bytes": 4331,
+      "sha256": "e09841a85d7e6c7e4683e120123de1aea9038e23797a2f44a91ce224da807f3e"
+    }
+  },
+  "license": {
+    "code": "Apache-2.0",
+    "text_and_data": "CC-BY-4.0"
+  },
+  "problem": "PC-000204",
+  "repo_name": "pc-204-nn-3n-gaussian-audit",
+  "short_id": "PC-204",
+  "sources": [
+    "https://arxiv.org/abs/1910.07961",
+    "https://arxiv.org/abs/2402.11759",
+    "https://arxiv.org/abs/2605.16977",
+    "https://arxiv.org/abs/2610.23332",
+    "https://arxiv.org/abs/2611.07864",
+    "https://arxiv.org/abs/nucl-th/9802075"
+  ],
+  "summary": {
+    "archived_d_neg": 28005,
+    "archived_d_pos": 4763,
+    "archived_exact_row_matches": 32736,
+    "archived_files_verified": 7,
+    "archived_max_D_err_vs_exact": "5.085e-13",
+    "archived_max_p_err_vs_exact": "5.000e-12",
+    "archived_max_p_trunc_R12": "1.665e-16",
+    "archived_max_q_trunc_R12": "1.943e-16",
+    "archived_max_replay_D_diff": "1.000e-13",
+    "archived_rows": 32768,
+    "archived_sign_flips_x01": 28005,
+    "archived_sign_flips_x10": 4759,
+    "claim_type": "partial_result",
+    "conv_max_p_err_N512": "2.776e-17",
+    "conv_max_p_err_N65536": "4.691e-15",
+    "lit_eft_obs_max_jac_resid": 0.0289,
+    "lit_ere_max_kappa_gap_MeV": 2.18,
+    "lit_ksw_max_nlo_lo_I0": 2.3788,
+    "lit_ksw_max_nlo_lo_I1": 7.3684,
+    "lit_ksw_r0_rg": "exact_zero",
+    "lit_ksw_symbolic": "exact_match",
+    "lit_upstream_typos": 6,
+    "problem": "PC-000204",
+    "thm1_p_quad_diff": "6.682e-52",
+    "thm1_sep_ratio_max": 1.5026340041,
+    "thm1_sep_ratio_min": 1.1445812273,
+    "thm1_sep_zr_limit": "8/(3*sqrt(3))",
+    "thm1_zcorr_2d_rel_diff": "1.007e-15",
+    "thm2_c3_det_exp": 3.582,
+    "thm2_vif_2x2_r030_corr": 9.640627,
+    "thm2_vif_alpha_r030_corr": "7.129e+04",
+    "thm2_zr_rank_3x3": 2
+  },
+  "tamper_tests_rejected": "14/14",
+  "theorems": [
+    "Theorem 1: Exact 2-body, correlated 3-body, and 3-pair Gaussian contact integrals, Mills ratio tail bound, 8/(3*sqrt(3)) separability ratio, and mixed-unit D sign-reversal instability",
+    "Theorem 2: Exact Wronskian identifiability, endpoint D-optimal 2-point trap design, zero-range rank-2 scale-invariance no-go theorem, and finite-r0 VIF_alpha O((b/r0)^4) scaling",
+    "Theorem 3: Exact symbolic equivalence & PDS RG invariance of 2611.07864v2 KSW formulas vs nucl-th/9802075, perturbative |NLO/LO| breakdown up to 7.37, quartic ERE pole & Jacobian audit, Zhang et al. 2605.16977v2 cross-check, and 6 verbatim upstream typos"
+  ]
+}

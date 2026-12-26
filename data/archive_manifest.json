@@ -1,0 +1,57 @@
+{
+  "archive_files": {
+    "README.md": {
+      "bytes": 768,
+      "sha256": "3c367696b5beee69e6e0f47911a6c4209a7bd3a310c51086d7da91b2e13900cb"
+    },
+    "problem.json": {
+      "bytes": 3249,
+      "sha256": "53417cf93399fd9855bde9b11b5ab1ad348410443a58d4e0af6181e60b47d2dd"
+    },
+    "results_0.json.gz": {
+      "compression": "gzip -9 -n",
+      "gz_bytes": 325438,
+      "gz_sha256": "f6020a1ab414edd3449a52fec6498c66b61c6650e5f07bc9c506a1b9546c444f",
+      "raw_bytes": 788151,
+      "raw_filename": "results_0.json",
+      "raw_sha256": "2d2c767d49de78c0caf4392fb0935f279dd050067b50bebd9189a33fdc2584fe"
+    },
+    "results_1.json.gz": {
+      "compression": "gzip -9 -n",
+      "gz_bytes": 326481,
+      "gz_sha256": "f0addf06944185972b643c06ae2bb8dbb40e461b48e7c1c376ad85611b27055a",
+      "raw_bytes": 797847,
+      "raw_filename": "results_1.json",
+      "raw_sha256": "766915f5efa998bb4765c7ad0268fd7b32e8da2ea671fc040b3e8f366e511914"
+    },
+    "results_2.json.gz": {
+      "compression": "gzip -9 -n",
+      "gz_bytes": 326711,
+      "gz_sha256": "16c490547ad4f2a61b0d46cd6b803a1290c1408b868d330a2179b70b4b2acbb4",
+      "raw_bytes": 801916,
+      "raw_filename": "results_2.json",
+      "raw_sha256": "eef693192b40715a606d5467182f8bee9363bed4e07b77e5f52a26840b0deb43"
+    },
+    "results_3.json.gz": {
+      "compression": "gzip -9 -n",
+      "gz_bytes": 327038,
+      "gz_sha256": "3d47bc6effe70dec17fa2caee97cdcfce1b0469c7f7c6e79d994317b7763eed9",
+      "raw_bytes": 806826,
+      "raw_filename": "results_3.json",
+      "raw_sha256": "0851f45f75730b8c128efe7f2baefc6fe95197f2cdf75e9ac66101f024c149d2"
+    },
+    "solve.cpp": {
+      "bytes": 1657,
+      "sha256": "b706a0f96d48ac2be9a90933a73ba9406a88872dbdc88806923b8edc8bf6db92"
+    }
+  },
+  "omission_reason": "Omitted original Slurm script, prebuilt binary, stage tag, and empty scheduler logs to avoid publishing cluster account/path metadata.",
+  "omitted_files": [
+    "run.sbatch",
+    "solve",
+    "stage.txt",
+    "pack-*.out",
+    "pack-*.err"
+  ],
+  "problem": "PC-000204"
+}

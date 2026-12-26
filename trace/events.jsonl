@@ -1,0 +1,9 @@
+{"step": 1, "phase": "preflight", "action": "github_duplicate_check", "result": "zero prior xiaohuang-6 or accepted PC-204 issues; open #8608 (Schuture, needs-review) noted"}
+{"step": 2, "phase": "literature", "action": "primary_source_fetch", "result": "opened arXiv LaTeX sources for 1910.07961v3, 2402.11759v1, 2605.16977v2, 2610.23332v2, 2611.07864v2, nucl-th/9802075"}
+{"step": 3, "phase": "archive", "action": "package_and_manifest", "result": "copied problem.json, README.md, solve.cpp and gzip -9 -n results_0..3.json.gz; SHA-256 recorded in data/archive_manifest.json; omitted scheduler files"}
+{"step": 4, "phase": "solver", "action": "write_iso_cpp17_repair", "result": "created src/solve_fixed.cpp compiling cleanly under -O3 -std=c++17 -Wall -Wextra -Wpedantic -Werror"}
+{"step": 5, "phase": "debug", "action": "sympy_and_flint_fixes", "result": "fixed missing r0^-3 in z_3pair, SymPy square comparison for radical denesting, flint.arb.contains(0), dr0_dmu Derivative substitution, dblquad correlation-ridge bracketing, and eval_ksw 3-tuple unpack"}
+{"step": 6, "phase": "compute", "action": "generate_and_verify_cpu", "result": "audit_and_certify.py --write succeeded; verify.sh x2 byte-identical to check_output.txt (14.1s, 13.5s)"}
+{"step": 7, "phase": "finding", "action": "rounding_reversal_and_unit_flips", "result": "midpoint N=512 (2.776e-17) vs N=65536 (4.691e-15, 169x worse from summation rounding); D sign flips 4759/4763 (x10) and 28005/28005 (x0.1)"}
+{"step": 8, "phase": "tamper", "action": "tamper_suite_cpu", "result": "TAMPER_TESTS_REJECTED=14/14"}
+{"step": 9, "phase": "docs", "action": "write_proof_log_readme", "result": "authored proof.md, log.md, README.md, trace/events.jsonl with exact verified metrics and honest partial_result scope"}
