@@ -206,6 +206,13 @@ def audit_archive_and_replay(repo: pathlib.Path, bin_exact: pathlib.Path, bin_re
                     d_sign_flip_scale_10 += 1
                 if (D_lam01 > 0.0) != (D_e > 0.0):
                     d_sign_flip_scale_01 += 1
+                # Cross-check exact cube-root zero crossing lam_* = [q^2 / (3*(p - q))]^(1/3) (Theorem 1(5)).
+                if p_e > q_e and abs(D_lam10) > 1e-15 and abs(D_lam01) > 1e-15:
+                    lam_star = (z_e / (3.0 * (p_e - q_e))) ** (1.0 / 3.0)
+                    if (10.0 > lam_star) != (D_lam10 <= 0.0):
+                        raise RuntimeError(f"Cube-root sign mismatch at lam=10, task={t} row={i}")
+                    if (0.1 > lam_star) != (D_lam01 <= 0.0):
+                        raise RuntimeError(f"Cube-root sign mismatch at lam=0.1, task={t} row={i}")
 
             task_stats[str(t)] = {
                 "r0_fm": R0_LIST[t],
@@ -329,6 +336,14 @@ def certify_theorem1_exact_integrals() -> dict:
     ratio_lim = sp.limit(ratio_sym, r0, 0)
     assert sp.simplify(ratio_lim**2 - sp.Rational(64, 27)) == 0 and float(ratio_lim) > 0, f"ratio_lim mismatch: {ratio_lim}"
 
+    # Unit-rescaling zero crossing D(lam) = 3(q - p) lam^-3 + q^2 lam^-6 (Theorem 1(5)): exact cube root
+    pu, qu, lamu = sp.symbols("p_u q_u lam_u", positive=True, real=True)
+    D_lam_sym = 3 * (qu - pu) * lamu**(-3) + qu**2 * lamu**(-6)
+    lam_star_sym = (qu**2 / (3 * (pu - qu))) ** sp.Rational(1, 3)
+    assert sp.simplify(D_lam_sym.subs(lamu, lam_star_sym)) == 0, "D(lam_*) != 0"
+    lam_wrong_sqrt = sp.sqrt(qu**2 / (3 * (pu - qu)))
+    assert sp.simplify(D_lam_sym.subs(lamu, lam_wrong_sqrt)) != 0, "Wrong sqrt formula unexpectedly zeroed D"
+
     # 2. 95-dps Arb (python-flint) or mpmath certification on 8 extreme parameter points
     mp.mp.dps = 50
     if HAS_FLINT:
@@ -419,6 +434,30 @@ def certify_theorem1_exact_integrals() -> dict:
         val_2d *= pref
         max_quad_diff_zcorr = max(max_quad_diff_zcorr, abs(val_2d - zc_cf) / zc_cf)
 
+    # 50-dps numerical verification of Theorem 1(5) cube root vs. incorrect square root
+    b_bm, r0_bm, c_bm = mp.mpf("1.2"), mp.mpf("0.30"), mp.mpf("0.7")
+    p_bm = 1 / (mp.pi ** mp.mpf("1.5") * (b_bm**2 + r0_bm**2) ** mp.mpf("1.5"))
+    be_bm = b_bm * (1 + mp.mpf("0.06") * c_bm)
+    q_bm = 1 / (mp.pi ** mp.mpf("1.5") * (be_bm**2 + r0_bm**2) ** mp.mpf("1.5"))
+    ratio_bm = q_bm**2 / (3 * (p_bm - q_bm))
+    lam_star_bm = ratio_bm ** (mp.mpf(1) / 3)
+    lam_sqrt_bm = mp.sqrt(ratio_bm)
+    D_at_star_bm = 3 * (q_bm - p_bm) * lam_star_bm**(-3) + q_bm**2 * lam_star_bm**(-6)
+    D_at_sqrt_bm = 3 * (q_bm - p_bm) * lam_sqrt_bm**(-3) + q_bm**2 * lam_sqrt_bm**(-6)
+    assert abs(D_at_star_bm) < mp.mpf("1e-45")
+    assert abs(D_at_sqrt_bm) > mp.mpf("0.3")
+    rescaling_zero_benchmark = {
+        "b_fm": 1.2,
+        "r0_fm": 0.3,
+        "c": 0.7,
+        "p": round(float(p_bm), 12),
+        "q": round(float(q_bm), 12),
+        "lambda_star": round(float(lam_star_bm), 12),
+        "abs_D_at_lambda_star": fmt_sci(float(abs(D_at_star_bm))),
+        "wrong_sqrt_lambda": round(float(lam_sqrt_bm), 12),
+        "D_at_wrong_sqrt": round(float(D_at_sqrt_bm), 12),
+    }
+
     return {
         "sympy_exact_identities": "passed",
         "cert_engine": "python-flint Arb 95-dps" if HAS_FLINT else "mpmath 95-dps",
@@ -429,6 +468,8 @@ def certify_theorem1_exact_integrals() -> dict:
         "zero_range_separability_ratio": "8/(3*sqrt(3))",
         "zero_range_separability_ratio_num": float(mp.mpf(8) / (3 * mp.sqrt(3))),
         "zero_range_archive_underestimate_pct": round(float((1 - 3 * mp.sqrt(3) / 8) * 100), 6),
+        "rescaling_zero_formula": "[q^2/(3*(p-q))]^(1/3)",
+        "rescaling_zero_benchmark": rescaling_zero_benchmark,
         "R12_worst_b_eff_fm": float(b_eff_max_hp),
         "R12_worst_x": round(float(x_max), 8),
         "R12_exact_tail_frac": fmt_sci(float(tail_frac_exact)),
@@ -450,10 +491,18 @@ def certify_theorem2_identifiability() -> dict:
     W_sep = sp.simplify(p * sp.diff(zs, b) - sp.diff(p, b) * zs)
     W_corr = sp.simplify(p * sp.diff(zc, b) - sp.diff(p, b) * zc)
     assert sp.simplify(W_sep + 3 * b / (sp.pi**sp.Rational(9, 2) * (b**2 + r0**2)**sp.Rational(11, 2))) == 0
-    # Verify d/db (zc / p) < 0 strictly for all b > 0, r0 >= 0
+    # Exact symbolic proof that d/db (zc / p) < 0 and W(p, zc) < 0 strictly for ALL b > 0, r0 >= 0
+    d_log_rc = sp.simplify(sp.diff(sp.log(zc / p), b))
+    expected_d_log_rc = (
+        -3 * b * (3 * b**4 + 6 * b**2 * r0**2 + 4 * r0**4)
+        / ((b**2 + r0**2) * (b**2 + 2 * r0**2) * (3 * b**2 + 2 * r0**2))
+    )
+    assert sp.simplify(d_log_rc - expected_d_log_rc) == 0, f"d_log(z_corr/p)/db mismatch: {d_log_rc}"
+    # Since W(p, zc) / (p * zc) = zc'/zc - p'/p = d/db ln(zc/p), verify directly without radical denesting
+    assert sp.simplify(sp.diff(zc, b) / zc - sp.diff(p, b) / p - expected_d_log_rc) == 0, "W_corr/(p*zc) mismatch"
+    d_ratio_sep = sp.simplify(sp.diff(zs / p, b))
+    assert sp.simplify(d_ratio_sep + 3 * b / (sp.pi**sp.Rational(3, 2) * (b**2 + r0**2)**sp.Rational(5, 2))) == 0
     d_ratio_corr = sp.factor(sp.diff(zc / p, b))
-    # Numerator check at random positive points & factor sign
-    num_corr, _ = sp.fraction(sp.together(W_corr))
     for bv, r0v in [(0.5, 0.0), (1.0, 0.3), (1.5, 0.78), (2.3, 1.0)]:
         assert float(W_corr.subs({b: bv, r0: r0v})) < 0.0
         assert float(d_ratio_corr.subs({b: bv, r0: r0v})) < 0.0
@@ -480,10 +529,66 @@ def certify_theorem2_identifiability() -> dict:
     assert sp.simplify(sp.series(res_zs / zs, r0, 0, 4).removeO() - 6 * r0**2 / b**2) == 0
 
     # High-precision continuous L^2([B_MIN, B_MAX]) Gram/Fisher analysis at 60 dps
+    from scipy.optimize import minimize
+
     mp.mp.dps = 60
     lo = mp.mpf("1.2") * (mp.mpf(3) / mp.mpf(76)) ** mp.mpf("0.08")
     hi = mp.mpf("2.3") * (mp.mpf(3) / mp.mpf(76)) ** mp.mpf("0.08")
+    lo_f = float(lo)
+    hi_f = float(hi)
     L_int = hi - lo
+
+    def optimize_2pt_design(obj_fn, ngrid: int = 200) -> dict:
+        bs = np.linspace(lo_f, hi_f, ngrid)
+        best_val = -1.0
+        best_b1, best_b2 = lo_f, hi_f
+        for i in range(ngrid):
+            bi = float(bs[i])
+            for j in range(i + 1, ngrid):
+                bj = float(bs[j])
+                val = obj_fn(bi, bj)
+                if val > best_val:
+                    best_val = val
+                    best_b1, best_b2 = bi, bj
+        res = minimize(
+            lambda x: -obj_fn(float(x[0]), float(x[1])),
+            [best_b1, best_b2],
+            bounds=[(lo_f, hi_f), (lo_f, hi_f)],
+            method="L-BFGS-B",
+            options={"ftol": 1e-15, "gtol": 1e-13},
+        )
+        cands = [(best_val, best_b1, best_b2)]
+        rb1, rb2 = sorted((float(res.x[0]), float(res.x[1])))
+        cands.append((obj_fn(rb1, rb2), rb1, rb2))
+        r_lo = minimize(
+            lambda x: -obj_fn(lo_f, float(x[0])),
+            [best_b2],
+            bounds=[(lo_f, hi_f)],
+            method="L-BFGS-B",
+            options={"ftol": 1e-15, "gtol": 1e-13},
+        )
+        cands.append((obj_fn(lo_f, float(r_lo.x[0])), lo_f, float(r_lo.x[0])))
+        r_hi = minimize(
+            lambda x: -obj_fn(float(x[0]), hi_f),
+            [best_b1],
+            bounds=[(lo_f, hi_f)],
+            method="L-BFGS-B",
+            options={"ftol": 1e-15, "gtol": 1e-13},
+        )
+        cands.append((obj_fn(float(r_hi.x[0]), hi_f), float(r_hi.x[0]), hi_f))
+        ep_val = obj_fn(lo_f, hi_f)
+        cands.append((ep_val, lo_f, hi_f))
+        opt_val, opt_b1, opt_b2 = max(cands, key=lambda t: t[0])
+        ep_ratio = ep_val / opt_val
+        is_ep = bool(ep_ratio >= 1.0 - 1e-11 and abs(opt_b1 - lo_f) < 1e-6 and abs(opt_b2 - hi_f) < 1e-6)
+        return {
+            "b1_opt_fm": round(opt_b1, 6),
+            "b2_opt_fm": round(opt_b2, 6),
+            "max_val": float(f"{opt_val:.8e}"),
+            "endpoint_val": float(f"{ep_val:.8e}"),
+            "endpoint_over_max": round(ep_ratio, 6),
+            "endpoints_optimal": is_ep,
+        }
 
     def gram_stats(r0_val: float, use_corr: bool) -> dict:
         rr = mp.mpf(str(r0_val))
@@ -539,14 +644,43 @@ def certify_theorem2_identifiability() -> dict:
             vif_alpha = mp.det(mp.matrix([[C3[0, 0], C3[0, 1]], [C3[1, 0], C3[1, 1]]])) / det_c3
         else:
             vif_alpha = mp.inf
-        # 2-point D-optimal determinant at endpoints (lo, hi) for normalized basis (p1, p2)
+        # 2-point column-normalized determinant evaluated at endpoints (lo, hi)
         det_2pt = abs(f1(lo) * f2(hi) - f1(hi) * f2(lo)) / mp.sqrt((f1(lo) ** 2 + f1(hi) ** 2) * (f2(lo) ** 2 + f2(hi) ** 2))
+
+        # Actually optimize 2-point designs across [lo, hi] for three distinct weightings
+        def p_flt(bv: float) -> float:
+            return 1.0 / (math.pi**1.5 * (bv * bv + r0_val * r0_val) ** 1.5)
+
+        def z_flt(bv: float) -> float:
+            if use_corr:
+                return 1.0 / (math.pi**3 * ((0.5 * bv * bv + r0_val * r0_val) * (1.5 * bv * bv + r0_val * r0_val)) ** 1.5)
+            pv = p_flt(bv)
+            return pv * pv
+
+        def obj_unweighted(b1: float, b2: float) -> float:
+            return abs(p_flt(b1) * z_flt(b2) - p_flt(b2) * z_flt(b1))
+
+        def obj_colnorm(b1: float, b2: float) -> float:
+            p1_, p2_ = p_flt(b1), p_flt(b2)
+            z1_, z2_ = z_flt(b1), z_flt(b2)
+            return abs(p1_ * z2_ - p2_ * z1_) / math.sqrt((p1_ * p1_ + p2_ * p2_) * (z1_ * z1_ + z2_ * z2_))
+
+        def obj_noise_prop_p(b1: float, b2: float) -> float:
+            return abs(z_flt(b2) / p_flt(b2) - z_flt(b1) / p_flt(b1))
+
+        opt_unw = optimize_2pt_design(obj_unweighted)
+        opt_unw["endpoint_det_sq_over_max"] = round(opt_unw["endpoint_over_max"] ** 2, 6)
+        opt_col = optimize_2pt_design(obj_colnorm)
+        opt_wp = optimize_2pt_design(obj_noise_prop_p)
         return {
             "r0_fm": r0_val,
             "rho_2x2": float(rho),
             "vif_2x2": round(float(vif), 6),
             "cond_corr_2x2": round(float(cond_norm), 6),
             "dopt_2pt_norm_det": round(float(det_2pt), 8),
+            "unweighted_raw_2pt": opt_unw,
+            "column_normalized_2pt": opt_col,
+            "noise_prop_p_2pt": opt_wp,
             "c3_min_eig": fmt_sci(float(evals[0])) if evals[0] > 0 else "0",
             "c3_det": fmt_sci(float(det_c3)) if det_c3 > 0 else "0",
             "vif_alpha_3x3": fmt_sci(float(vif_alpha)) if mp.isfinite(vif_alpha) else "inf",
@@ -591,9 +725,40 @@ def certify_theorem2_identifiability() -> dict:
         "rel_bias_D0_pct": round(float((est[1] - 1) * 100), 4),
     }
 
+    n_total = len(scan_corr)
+    n_corr_unw = sum(1 for row in scan_corr if row["unweighted_raw_2pt"]["endpoints_optimal"])
+    n_sep_unw = sum(1 for row in scan_sep if row["unweighted_raw_2pt"]["endpoints_optimal"])
+    n_corr_col = sum(1 for row in scan_corr if row["column_normalized_2pt"]["endpoints_optimal"])
+    n_sep_col = sum(1 for row in scan_sep if row["column_normalized_2pt"]["endpoints_optimal"])
+    n_corr_wp = sum(1 for row in scan_corr if row["noise_prop_p_2pt"]["endpoints_optimal"])
+    n_sep_wp = sum(1 for row in scan_sep if row["noise_prop_p_2pt"]["endpoints_optimal"])
+    assert n_corr_wp == n_total and n_sep_wp == n_total
+    assert n_corr_unw == 0 and n_sep_unw == 0
+    assert n_corr_col == 0 and n_sep_col == 0
+    r030_c = scan_corr[2]
+    d_opt_summary = {
+        "noise_prop_p_endpoints_optimal": {"corr": f"{n_corr_wp}/{n_total}", "sep": f"{n_sep_wp}/{n_total}"},
+        "unweighted_raw_endpoints_optimal": {"corr": f"{n_corr_unw}/{n_total}", "sep": f"{n_sep_unw}/{n_total}"},
+        "column_normalized_endpoints_optimal": {"corr": f"{n_corr_col}/{n_total}", "sep": f"{n_sep_col}/{n_total}"},
+        "r030_corr_unweighted_opt_fm": [r030_c["unweighted_raw_2pt"]["b1_opt_fm"], r030_c["unweighted_raw_2pt"]["b2_opt_fm"]],
+        "r030_corr_unweighted_ep_over_max": r030_c["unweighted_raw_2pt"]["endpoint_over_max"],
+        "r030_corr_colnorm_opt_fm": [r030_c["column_normalized_2pt"]["b1_opt_fm"], r030_c["column_normalized_2pt"]["b2_opt_fm"]],
+        "r030_corr_colnorm_ep_over_max": r030_c["column_normalized_2pt"]["endpoint_over_max"],
+        "r030_corr_noise_prop_p_ep_over_max": r030_c["noise_prop_p_2pt"]["endpoint_over_max"],
+    }
+    d_opt_theorem_str = (
+        f"computed: endpoints (b_min, b_max) optimal for sigma(b) proportional to p(b) "
+        f"({n_corr_wp}/{n_total} corr, {n_sep_wp}/{n_total} sep); "
+        f"not optimal for uniform weighting ({n_corr_unw}/{n_total} corr, {n_sep_unw}/{n_total} sep; "
+        f"r0=0.30 fm corr ep/max={r030_c['unweighted_raw_2pt']['endpoint_over_max']:.4f}) "
+        f"or column-normalized determinant ({n_corr_col}/{n_total} corr, {n_sep_col}/{n_total} sep; "
+        f"r0=0.30 fm corr ep/max={r030_c['column_normalized_2pt']['endpoint_over_max']:.4f})"
+    )
+
     return {
         "sympy_wronskian_and_nogo": "passed",
-        "d_optimal_2pt_theorem": "endpoints (b_min, b_max) strictly maximize normalized determinant",
+        "d_optimal_2pt_theorem": d_opt_theorem_str,
+        "d_optimal_2pt_summary": d_opt_summary,
         "zero_range_rank_3x3": 2,
         "c3_det_scaling_exp_015_to_030": round(scaling_exp, 4),
         "expected_asymptotic_exp": 4.0,
@@ -894,13 +1059,18 @@ def main() -> int:
         "lit_upstream_typos": thm3["upstream_typos_count"],
         "problem": "PC-000204",
         "thm1_p_quad_diff": thm1["p_quad_max_abs_diff"],
+        "thm1_rescale_lam_star_bench": thm1["rescaling_zero_benchmark"]["lambda_star"],
+        "thm1_rescale_zero_formula": thm1["rescaling_zero_formula"],
         "thm1_sep_ratio_max": audit["separability_ratio_z_corr_over_z_sep"]["max"],
         "thm1_sep_ratio_min": audit["separability_ratio_z_corr_over_z_sep"]["min"],
         "thm1_sep_zr_limit": "8/(3*sqrt(3))",
         "thm1_zcorr_2d_rel_diff": thm1["z_corr_2d_quad_max_rel_diff"],
         "thm2_c3_det_exp": thm2["c3_det_scaling_exp_015_to_030"],
+        "thm2_colnorm_ep_ratio_r030_corr": thm2["d_optimal_2pt_summary"]["r030_corr_colnorm_ep_over_max"],
+        "thm2_unweighted_ep_ratio_r030_corr": thm2["d_optimal_2pt_summary"]["r030_corr_unweighted_ep_over_max"],
         "thm2_vif_2x2_r030_corr": thm2["correlated_basis_scan"][2]["vif_2x2"],
         "thm2_vif_alpha_r030_corr": thm2["correlated_basis_scan"][2]["vif_alpha_3x3"],
+        "thm2_wprop_p_ep_ratio_r030_corr": thm2["d_optimal_2pt_summary"]["r030_corr_noise_prop_p_ep_over_max"],
         "thm2_zr_rank_3x3": thm2["zero_range_rank_3x3"],
     }
     print("PC204_VERIFY_OK")

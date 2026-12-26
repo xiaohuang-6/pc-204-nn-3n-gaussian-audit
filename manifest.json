@@ -3,8 +3,8 @@
   "claim": "partial result",
   "files": {
     "README.md": {
-      "bytes": 3654,
-      "sha256": "0842d885fa3d05c1355cc20f8c9d2ead778a95f9494fde14ee05a44bfa9c91ae"
+      "bytes": 4286,
+      "sha256": "ac3e9eba2a4ad2f1dd59cece278ca1cdaed2293346601bd8be67abca54741568"
     },
     "archive/README.md": {
       "bytes": 768,
@@ -35,8 +35,8 @@
       "sha256": "b706a0f96d48ac2be9a90933a73ba9406a88872dbdc88806923b8edc8bf6db92"
     },
     "check_output.txt": {
-      "bytes": 1117,
-      "sha256": "a1012a9eae63a11bea321365f43e957291e535b009212af59255a158108ef423"
+      "bytes": 1351,
+      "sha256": "3d13d6a14518801bd29cc6ed70752a48c0ea660988b2a9274463c40fbdf27a6f"
     },
     "data/archive_manifest.json": {
       "bytes": 2058,
@@ -55,32 +55,32 @@
       "sha256": "0a57d5cfa93d617d9f31ce169f618d29c50f58b852b2b5451564dadcedc60e26"
     },
     "data/theorems_exact.json": {
-      "bytes": 4856,
-      "sha256": "b7f1a0e3e74321f7552c2c90758befa665b1e8226c7f44e78861be7b337a3c75"
+      "bytes": 15993,
+      "sha256": "2d05ccab8b27fdf9e6807b4690941d9aafb0b91a2d2638a9456f0ecb92710836"
     },
     "log.md": {
-      "bytes": 3584,
-      "sha256": "0d79ba022154ae61c0789461ed3c6c5f1926b7e5352a9b7f071f52438e3eceb2"
+      "bytes": 5759,
+      "sha256": "0d3ca3ce6687e8e276d547a048b969d8e0c6767a9da63b28ae383195d56418d2"
     },
     "proof.md": {
-      "bytes": 23615,
-      "sha256": "06ec707d9e8e8f1d9d167407d4b42f8ebabf248c8081056bfb5c2257215685da"
+      "bytes": 28497,
+      "sha256": "82ebf698837266782184a70d79a378b9ed25bf6a922cf21b0181429f74804c8f"
     },
     "src/audit_and_certify.py": {
-      "bytes": 43833,
-      "sha256": "bddc3bfe01520fae49a338305b2326738002ebcd727d35f770affbff99493de5"
+      "bytes": 53136,
+      "sha256": "00248571119362aa04c33fd8484a930890c4ec80cc2d9c08cb54813b8678641f"
     },
     "src/solve_fixed.cpp": {
       "bytes": 13151,
       "sha256": "de82dace4eb49574e08aa199ce97be97f1810e2199b39d043e72255180647166"
     },
     "trace/events.jsonl": {
-      "bytes": 1775,
-      "sha256": "c65343f02e1b0e66ec74561b4a6f984984b0d67ed0ac4b749e3d69c39022d66c"
+      "bytes": 2306,
+      "sha256": "19127ed93fadf4ab8d8a3d6c8eea00663166dc19dd24bd5b36c88103f445a088"
     },
     "verify.sh": {
-      "bytes": 4331,
-      "sha256": "e09841a85d7e6c7e4683e120123de1aea9038e23797a2f44a91ce224da807f3e"
+      "bytes": 4901,
+      "sha256": "1d3b7f092e4e13ebf92253d6b7ada51d4f5c5c9184f1764d4b3f21a64f59cbc3"
     }
   },
   "license": {
@@ -123,19 +123,24 @@
     "lit_upstream_typos": 6,
     "problem": "PC-000204",
     "thm1_p_quad_diff": "6.682e-52",
+    "thm1_rescale_lam_star_bench": 0.610902516689,
+    "thm1_rescale_zero_formula": "[q^2/(3*(p-q))]^(1/3)",
     "thm1_sep_ratio_max": 1.5026340041,
     "thm1_sep_ratio_min": 1.1445812273,
     "thm1_sep_zr_limit": "8/(3*sqrt(3))",
     "thm1_zcorr_2d_rel_diff": "1.007e-15",
     "thm2_c3_det_exp": 3.582,
+    "thm2_colnorm_ep_ratio_r030_corr": 0.595909,
+    "thm2_unweighted_ep_ratio_r030_corr": 0.543142,
     "thm2_vif_2x2_r030_corr": 9.640627,
     "thm2_vif_alpha_r030_corr": "7.129e+04",
+    "thm2_wprop_p_ep_ratio_r030_corr": 1.0,
     "thm2_zr_rank_3x3": 2
   },
-  "tamper_tests_rejected": "14/14",
+  "tamper_tests_rejected": "16/16",
   "theorems": [
-    "Theorem 1: Exact 2-body, correlated 3-body, and 3-pair Gaussian contact integrals, Mills ratio tail bound, 8/(3*sqrt(3)) separability ratio, and mixed-unit D sign-reversal instability",
-    "Theorem 2: Exact Wronskian identifiability, endpoint D-optimal 2-point trap design, zero-range rank-2 scale-invariance no-go theorem, and finite-r0 VIF_alpha O((b/r0)^4) scaling",
-    "Theorem 3: Exact symbolic equivalence & PDS RG invariance of 2611.07864v2 KSW formulas vs nucl-th/9802075, perturbative |NLO/LO| breakdown up to 7.37, quartic ERE pole & Jacobian audit, Zhang et al. 2605.16977v2 cross-check, and 6 verbatim upstream typos"
+    "Theorem 1: Exact 2-body, correlated 3-body, and 3-pair Gaussian contact integrals, Mills ratio tail bound, 8/(3*sqrt(3)) separability ratio, and mixed-unit D sign-reversal instability with exact cube-root zero [q^2/(3*(p-q))]^(1/3)",
+    "Theorem 2: Exact Wronskian identifiability, noise-model-conditional D-optimal 2-point design (endpoints optimal under sigma(b) proportional to p(b) and z(b); non-optimal under uniform or column-normalized weighting), zero-range rank-2 scale-invariance no-go theorem, and finite-r0 VIF_alpha O((b/r0)^4) scaling",
+    "Theorem 3: Exact symbolic equivalence & PDS RG invariance of 2611.07864v2 KSW formulas vs nucl-th/9802075, perturbative |NLO/LO| breakdown up to 7.37, quartic ERE pole & Jacobian audit, Zhang et al. 2605.16977v2 cross-check (3S1-3D1 mixing omitted; left-hand cut included via NPHF), and 6 verbatim upstream typos"
   ]
 }

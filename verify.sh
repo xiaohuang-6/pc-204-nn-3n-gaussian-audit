@@ -24,12 +24,12 @@ if [[ "$MODE" != "--tamper" ]]; then
     exit 2
 fi
 
-# 14 independent tamper tests on isolated temporary copies of the repo.
+# 16 independent tamper tests on isolated temporary copies of the repo.
 TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/pc204_tamper.XXXXXX")"
 trap 'rm -rf "$TMP_ROOT"' EXIT
 
 PASSED=0
-TOTAL=14
+TOTAL=16
 
 expect_fail() {
     local idx="$1"
@@ -62,6 +62,8 @@ t11() { python3 -c "import pathlib,json; p=pathlib.Path('$1/data/literature_audi
 t12() { python3 -c "import pathlib,json; p=pathlib.Path('$1/data/literature_audit.json'); d=json.loads(p.read_text()); d['ksw_max_nlo_over_lo_I1']=0.1; p.write_text(json.dumps(d))"; }
 t13() { python3 -c "import pathlib; p=pathlib.Path('$1/src/solve_fixed.cpp'); p.write_text(p.read_text().replace('0.06 * rp.c','0.07 * rp.c'))"; }
 t14() { python3 -c "import pathlib; p=pathlib.Path('$1/src/solve_fixed.cpp'); p.write_text(p.read_text().replace('0.5 * b2 + r02','0.6 * b2 + r02'))"; }
+t15() { python3 -c "import pathlib,json; p=pathlib.Path('$1/data/theorems_exact.json'); d=json.loads(p.read_text()); d['theorem1']['rescaling_zero_formula']='sqrt(q^2/(3*(p-q)))'; p.write_text(json.dumps(d))"; }
+t16() { python3 -c "import pathlib,json; p=pathlib.Path('$1/data/theorems_exact.json'); d=json.loads(p.read_text()); d['theorem2']['correlated_basis_scan'][2]['unweighted_raw_2pt']['endpoints_optimal']=True; p.write_text(json.dumps(d))"; }
 
 expect_fail 1 "corrupted_manifest_sha256" t1
 expect_fail 2 "bitflip_results_0_gz" t2
@@ -77,5 +79,7 @@ expect_fail 11 "wrong_ere_kappa_gap" t11
 expect_fail 12 "wrong_ksw_nlo_lo_breakdown" t12
 expect_fail 13 "perturbed_nuisance_slope_in_cpp" t13
 expect_fail 14 "perturbed_correlated_eigenvalue_in_cpp" t14
+expect_fail 15 "wrong_thm1_sqrt_rescaling_formula" t15
+expect_fail 16 "false_thm2_unweighted_endpoint_optimality" t16
 
 echo "TAMPER_TESTS_REJECTED=${PASSED}/${TOTAL}"
